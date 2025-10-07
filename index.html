@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Glücksrad – Überraschung!</title>
+  <link rel="stylesheet" href="assets/common.css" />
+  <style>
+    .wheel-wrap{display:flex;flex-direction:column;align-items:center;gap:18px;margin-top:10px}
+    .wheel{width:min(440px,85vw);aspect-ratio:1;border-radius:50%;border:8px solid #000;position:relative;overflow:hidden;box-shadow:0 10px 0 #000}
+    .seg{position:absolute;inset:0;clip-path:polygon(50% 50%, 0 0, 100% 0);}
+    .seg.ap{background:conic-gradient(from 0deg, #ff9ec4 0 50%, #ffd54f 50% 100%);}
+    .seg.be{background:conic-gradient(from 180deg, #b3e5fc 0 50%, #c8e6c9 50% 100%);}
+    .icon{position:absolute;left:50%;top:16%;transform:translateX(-50%);font-size:64px;filter:drop-shadow(2px 2px 0 #000)}
+    .icon2{position:absolute;left:50%;bottom:16%;transform:translateX(-50%);font-size:64px;filter:drop-shadow(2px 2px 0 #000)}
+    .needle{width:0;height:0;border-left:18px solid transparent;border-right:18px solid transparent;border-bottom:32px solid #000;margin:0 auto}
+    .spin-btn{cursor:pointer}
+    .wheel.spin{transition:transform 4s cubic-bezier(.2,.9,.2,1.02)}
+    .legend{display:flex;gap:16px;justify-content:center;margin-top:8px;font-size:14px}
+    .legend div{display:flex;align-items:center;gap:6px}
+    .dot{width:14px;height:14px;border-radius:50%;border:2px solid #000}
+    .d-ap{background:#ff9ec4}
+    .d-be{background:#b3e5fc}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="badge">Uschi-Design™</div>
+    <h1>Dreh das Glücksrad! 🎯</h1>
+    <div class="marquee"><span>Einmal drehen, bitte! 🍹 oder 🍺 — wohin geht die Reise? — Überraschung! — Viel Glück! — </span></div>
+    <p>Es gibt nur zwei Möglichkeiten – aber psst, was bedeutet was? 😉</p>
+    <div class="needle" aria-hidden="true"></div>
+    <div class="wheel-wrap">
+      <div class="wheel" id="wheel" role="img" aria-label="Glücksrad mit zwei Feldern">
+        <div class="seg ap"></div>
+        <div class="seg be"></div>
+        <div class="icon" aria-hidden="true">🍹</div>
+        <div class="icon2" aria-hidden="true">🍺</div>
+      </div>
+      <button class="btn spin-btn" id="spin">🎲 Drehen!</button>
+      <div class="legend">
+        <div><span class="dot d-ap"></span> Feld A</div>
+        <div><span class="dot d-be"></span> Feld B</div>
+      </div>
+    </div>
+    <footer>Made with 💖 • Viel Spaß!</footer>
+  </div>
+
+  <script>
+    const wheel = document.getElementById('wheel');
+    const spinBtn = document.getElementById('spin');
+    let spinning = false;
+    function spin(){
+      if(spinning) return;
+      spinning = true;
+      const result = Math.random() < 0.5 ? 0 : 1; // 0 = Rom, 1 = London
+      const turns = 6 + Math.random()*2;
+      const offset = result === 0 ? 20 : 200;
+      const angle = 360 * turns + offset;
+      wheel.classList.add('spin');
+      wheel.style.transform = `rotate(${angle.toFixed(2)}deg)`;
+      setTimeout(()=>{
+        if(result===0) window.location.href = 'rom/index.html';
+        else window.location.href = 'london/index.html#autoplay=1';
+      }, 4200);
+    }
+    spinBtn.addEventListener('click', spin);
+  </script>
+</body>
+</html>
